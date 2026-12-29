@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="355" viewBox="0 0 960 355" role="img" aria-labelledby="titre desc">
+<title id="titre">Mon réseau sous VirtualBox</title>
+<desc id="desc">Ubuntu Server, Ubuntu Desktop et Kali Linux sont connectés au réseau 192.168.111.0/24.</desc>
+<defs>
+<pattern id="dot" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#43516f" opacity=".48"/></pattern>
+<linearGradient id="fond" x2="1" y2="1"><stop stop-color="#122344"/><stop offset="1" stop-color="#091428"/></linearGradient>
+<linearGradient id="metal" x2="0" y2="1"><stop stop-color="#335b94"/><stop offset="1" stop-color="#17335d"/></linearGradient>
+</defs>
+<rect width="960" height="355" rx="18" fill="url(#fond)"/><rect width="960" height="355" rx="18" fill="url(#dot)"/>
+<g font-family="Arial, sans-serif" text-anchor="middle">
+<rect x="311" y="26" width="338" height="55" rx="12" fill="#1d385c" stroke="#5982ab"/>
+<text x="480" y="61" fill="#9cf9df" font-size="24" font-family="monospace">192.168.111.0/24</text>
+<g fill="none" stroke="#68e6c6" stroke-width="2.5"><path d="M480 81V159M175 159V130Q175 118 187 118H773Q785 118 785 130V159"/></g>
+<g fill="#91ffdf"><circle cx="480" cy="118" r="5"/><circle cx="175" cy="159" r="4"/><circle cx="480" cy="159" r="4"/><circle cx="785" cy="159" r="4"/></g>
+<g stroke="#b9ddff" fill="url(#metal)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+<rect x="130" y="172" width="90" height="28" rx="5"/><rect x="130" y="206" width="90" height="28" rx="5"/>
+<path d="M144 186H169M144 220H169"/><path stroke="#7cf6cb" stroke-width="6" d="M205 186h0M205 220h0"/>
+<rect x="433" y="171" width="94" height="54" rx="5"/><path d="M480 225v11M459 236h42"/><path stroke="#7cf6cb" d="M445 213H515"/>
+<rect x="741" y="172" width="88" height="55" rx="6"/><path d="M731 227H839L833 235H737Z"/><path stroke="#7cf6cb" d="M758 188l10 9-10 9M777 207h15"/>
+</g>
+<g font-size="24" font-weight="bold" fill="#f3f8ff"><text x="175" y="274">Ubuntu Server</text><text x="480" y="274">Ubuntu Desktop</text><text x="785" y="274">Kali Linux</text></g>
+<g font-family="monospace" font-size="21" fill="#acd1fd"><text x="175" y="309">192.168.111.1</text><text x="480" y="309">192.168.111.20</text><text x="785" y="309">192.168.111.30</text></g>
+</g></svg>
