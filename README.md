@@ -1,38 +1,35 @@
 # Mon home lab sous VirtualBox
 
-**Hugo Feidenam-Remahore · BUT Réseaux et Télécommunications · IUT de Roanne**
+Hugo Feidenam-Remahore — BUT R&T, IUT de Roanne
 
-En cours, on fait pas mal de TP réseau. J’avais envie de pouvoir refaire des tests chez moi, à mon rythme, avec un seul PC. J’ai donc créé trois machines virtuelles dans VirtualBox. Mon premier objectif, c’était qu’elles arrivent à communiquer entre elles.
+Je voulais pouvoir refaire chez moi ce qu’on voit en TP de réseau. Comme j’ai un seul PC, j’ai utilisé VirtualBox pour faire tourner plusieurs machines dessus.
 
-![Mon réseau virtuel avec un serveur Ubuntu, un client Ubuntu et Kali Linux](reseau.svg)
+Au début, j’avais juste un serveur et un client sous Ubuntu. J’ai ensuite ajouté Kali Linux pour pouvoir faire des tests de sécurité sur mon propre réseau. Mon premier objectif était déjà que les trois machines se répondent au ping.
 
-J’ai utilisé **Ubuntu Server** comme serveur et **Ubuntu Desktop** comme poste client. J’ai ajouté **Kali Linux** pour avoir une troisième machine sur laquelle je pourrais faire des tests de sécurité dans mon propre réseau.
+| Machine | Rôle | Adresse IP |
+| --- | --- | --- |
+| Ubuntu Server | Serveur | 192.168.111.1 |
+| Ubuntu Desktop | Poste client | 192.168.111.20 |
+| Kali Linux | Machine de test | 192.168.111.30 |
 
-## Un disque de 42 Mo pour installer Kali
+## L’installation de Kali
 
-J’ai bloqué dès l’installation. Quand j’ai voulu préparer le disque, Kali m’affichait seulement **42,3 Mo**. En regardant la taille, j’ai compris que je n’aurais jamais assez de place pour installer le système.
+J’ai bloqué au moment de choisir le disque. Sur la ligne en bleu, on voit que j’avais seulement **42,3 Mo** de disponibles. C’était beaucoup trop petit pour installer Kali.
 
-![L’installateur de Kali détecte un disque virtuel de 42,3 Mo](partition.png)
+![Le disque de 42,3 Mo détecté pendant l’installation de Kali](partition.png)
 
-Je suis retourné dans les paramètres de stockage de VirtualBox. Cette fois, j’ai configuré un disque virtuel de **25 Gio**, puis j’ai relancé l’installation.
+Je suis retourné dans les paramètres de stockage de la machine virtuelle et j’ai mis un disque de **25 Gio**. J’ai ensuite pu relancer l’installation.
 
-![Dans VirtualBox, le disque de Kali a maintenant une capacité de 25 Gio](disque.png)
+![Le nouveau disque de 25 Gio dans VirtualBox](disque.png)
 
-## Pourquoi le ping ne passait pas
+## Mes premiers tests de ping
 
-Depuis le client Ubuntu, j’ai essayé de joindre le serveur avec `ping 192.168.111.1`. J’ai eu le message « Le réseau n’est pas accessible ». J’ai donc repris la configuration des machines une par une.
+Depuis le client Ubuntu, j’ai lancé `ping 192.168.111.1` pour joindre le serveur. J’ai eu le message « Le réseau n’est pas accessible ». J’ai donc repris les réglages réseau de chaque machine.
 
-Sur Kali, j’ai utilisé deux commandes pour voir ce qui se passait.
+Sur Kali, voilà ce que j’obtenais avec `nmcli con show` et `ip -br a`.
 
-- `nmcli con show` pour voir les connexions configurées et la carte utilisée par chacune.
-- `ip -br a` pour vérifier rapidement les adresses de mes cartes réseau.
+![Résultat des deux commandes réseau sur Kali](reseau.png)
 
-![Le profil homelab n’est associé à aucune carte et les deux interfaces sont UP sans adresse IPv4](reseau.png)
+Au début, je regardais surtout le `UP` à côté de `eth0` et `eth1`. Les deux cartes étaient actives, mais aucune n’avait d’adresse IPv4 sur mon réseau. En remontant à la ligne `homelab`, j’ai aussi vu les deux tirets dans la colonne `DEVICE`. J’avais bien créé le profil, mais aucune carte ne l’utilisait.
 
-Ce qui m’a aidé, c’est la colonne `DEVICE`. Sur la ligne `homelab`, il y avait `--` à la place du nom d’une carte. Juste en dessous, `eth0` et `eth1` étaient bien marquées `UP`, mais aucune n’avait d’adresse IPv4 sur mon réseau.
-
-## Le résultat
-
-J’ai repris les réglages réseau dans VirtualBox et vérifié que chaque machine avait sa propre adresse sur le réseau `192.168.111.0/24`. J’ai ensuite refait les tests de ping entre les trois machines. **Cette fois, elles se répondaient toutes les trois.**
-
-Ce que je retiens surtout, c’est qu’une carte peut être active sans avoir la bonne adresse IP. Maintenant, quand un ping ne passe pas, je regarde d’abord quelle carte est utilisée et quelle adresse elle a.
+Après avoir repris la configuration, j’ai vérifié que chaque machine avait sa propre adresse sur le réseau `192.168.111.0/24`. J’ai refait les pings et cette fois, les trois machines se répondaient.
